@@ -92,9 +92,18 @@ class SkillTest(unittest.TestCase):
             "does not make the work unfinished",
         ])
 
+    def test_checklist_spares_agy_rules(self):
+        self.assertIn("existing `agy` `trigger:` rules excepted",
+                      flat(self.sections["Quality checklist"]))
+
     def test_project_claude_md_with_content_is_a_blocker(self):
         self.assert_phrases(flat(self.sections["Claude Code visibility check"]), [
-            "a `CLAUDE.md` or `.claude/CLAUDE.md` with its own content in the project",
+            "a `CLAUDE.md` with its own content (more than the `@AGENTS.md` line) that stays in "
+            "the project after the work",
+            "a source the migration moves and deletes does not count",
+            "that line points at `.claude/AGENTS.md`",
+            "Only a root `CLAUDE.md` with that single line is the stub",
+            "the user setting `claude-md`",
             "2.1.281", "whichever agent you run in",
         ])
 
@@ -143,6 +152,7 @@ class SkillTest(unittest.TestCase):
         self.assert_phrases(flat(self.sections["Workflow: migrate from CLAUDE.md"]), [
             "Approval of the plan is not a choice",
             "a visibility option, an outside import, a `.gitignore` change",
+            "needs its own answer before you change anything",
         ])
 
     def test_leaves_other_files_alone(self):

@@ -10,9 +10,9 @@ AGENTS.md                      # core and rules table
 ```
 
 It also moves existing `CLAUDE.md` and `.claude/rules/` instructions into this layout — it shows
-a plan first and checks that Claude Code will still see them. Claude Code (2.1.277 and later),
-Codex, Grok (in a trusted folder) and Antigravity (`agy`) read `AGENTS.md`. Formerly the
-`claude-md` plugin.
+a plan first and checks that Claude Code will still see them. Claude Code (2.1.277 and later;
+2.1.281 on Bedrock or with telemetry off), Codex, Grok (in a trusted folder) and Antigravity (`agy`)
+read `AGENTS.md`. Formerly the `claude-md` plugin.
 
 ## Install
 

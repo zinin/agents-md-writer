@@ -45,10 +45,10 @@ class AgyValidateTest(unittest.TestCase):
     def test_agy_accepts_the_plugin(self):
         run = subprocess.run(["agy", "plugin", "validate", "--json", str(ROOT)],
                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stderr or run.stdout)
         report = json.loads(run.stdout)
         errors = [f for f in report.get("findings", []) if f.get("severity") == "error"]
         self.assertEqual(errors, [])
-        self.assertEqual(run.returncode, 0)
         self.assertEqual(report["components"]["skills"], 1)
 
 

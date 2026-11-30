@@ -14,7 +14,8 @@ Project instructions load only in a trusted folder: grant trust at the interacti
 
 ## User level
 
-`~/.grok/rules/`, and `~/.claude/CLAUDE.md` when Claude compatibility is on.
+`~/.grok/rules/`; with Claude compatibility, also `~/.claude/CLAUDE.md` and, under
+`compat.claude.rules`, the rules in `~/.claude/rules/`.
 
 ## Limits
 

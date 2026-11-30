@@ -11,13 +11,17 @@ since 2.1.281). By default it reads it only when there is no `CLAUDE.md`, `.clau
 
 The setting "Project instructions" in `/config`
 (`pluginConfigs["cc-plugin-agents-md@builtin"].options.instructionFiles`) takes
-`claude-md-or-agents-md` (default), `claude-md-and-agents-md` or `managed-only`. It is read from
-user or managed settings, not from the project. With `claude-md-and-agents-md` the file blockers
-of the visibility check do not apply.
+`claude-md-or-agents-md` (default), `claude-md-and-agents-md` (both files), `claude-md` (only
+`CLAUDE.md` files: `AGENTS.md` is never read) or `managed-only` (no project instruction files);
+the values are checked on 2.1.332. It is read from user or managed settings
+(`~/.claude/settings.json` or the managed settings file), not from the project. With
+`claude-md-and-agents-md` the blockers in `CLAUDE.local.md` and in folders above the repository
+do not apply; `claude-md` is a blocker of its own.
 
 ## User level
 
-`~/.claude/CLAUDE.md`, applied to every project. It does not hide a project `AGENTS.md`.
+`~/.claude/CLAUDE.md` and the rules in `~/.claude/rules/`, applied to every project.
+`~/.claude/CLAUDE.md` does not hide a project `AGENTS.md`.
 
 ## Limits
 
@@ -35,6 +39,9 @@ Aim for under 200 lines per instruction file; long files lose adherence.
 
 - `CLAUDE.local.md` hides `AGENTS.md`; the line `@AGENTS.md` at its top brings it back (checked
   on 2.1.332).
+- A root `CLAUDE.md` that contains only `@AGENTS.md` brings it back past any blocker of the
+  visibility check. Without one of these two fixes Claude Code does not see the project
+  instructions; the user chooses (the visibility check in `SKILL.md`).
 - Mechanical loading by path, only when the user asks for it: make `.claude/rules` a symlink to
   `../.agents/rules` and give the rule files `paths:` frontmatter. Claude Code then loads a rule
   when it reads a matching file (checked; extra `trigger` or `globs` keys are harmless). Costs: a

@@ -8,7 +8,7 @@ HEADINGS = ("What loads at start", "User level", "Limits", "Check what loaded",
 FACTS = {
     "claude-code": ["2.1.277", "2.1.281", "CLAUDE.local.md", "claude-md-and-agents-md",
                     "~/.claude/CLAUDE.md", "/context", "/agents-md:agents-md-writer",
-                    "only when the user asks", "symlink"],
+                    "only when the user asks", "symlink", "`claude-md` (only `CLAUDE.md` files"],
     "antigravity": ["`trigger:`", "24,000 bytes", "20,000", "`trigger: glob`",
                     "~/.gemini/config/AGENTS.md", "/agents-md:agents-md-writer"],
     "codex": ["AGENTS.override.md", "32 KiB", "project_doc_max_bytes",

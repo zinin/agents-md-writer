@@ -10,7 +10,8 @@ This file is for work inside this repository. It is not a plugin component.
   `AGENTS.md` is never loaded; `--strict` fails on it). Try a snapshot with
   `agy plugin install "$PWD"`; `agy plugin uninstall agents-md` before installing again.
 - Tests: `python3 -m unittest discover -s tests`.
-- The skill started as a vendored copy: see Credits in README.md before editing it.
+- The skill started as a vendored copy of `claude-md-writer` (MIT): when editing it, keep the
+  attribution in README.md (Credits) and at the end of `SKILL.md`.
 - Do not bump `.claude-plugin/plugin.json` or `.antigravity-plugin/plugin.json` on a feature
   branch; a release is a separate `chore(release): X.Y.Z` commit on master that bumps both, with
   an annotated tag `agents-md--vX.Y.Z`.
