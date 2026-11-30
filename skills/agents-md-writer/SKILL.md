@@ -173,7 +173,7 @@ and propose edits inside it. Otherwise:
    `AGENTS.override.md` and `.agents/rules/`, every `@` import, and symlinks with their targets.
    Take the list from `git ls-files`, plus untracked or ignored files you find, marked as such; skip
    vendored folders (`node_modules/`, `vendor/`) and submodules. Run `git check-ignore` on the
-   planned `.agents/rules/` paths — it works before the files exist.
+   planned `.agents/rules/` paths and on `AGENTS.md` — it works before the files exist.
 2. **Plan:** a table "from → to", name collisions, visibility blockers with their options, any
    `.gitignore` change the rules need, and what you will not move. Without git, or for an
    untracked or ignored source other than `CLAUDE.local.md`, ask here whether it may be deleted
@@ -205,12 +205,17 @@ and propose edits inside it. Otherwise:
      that still point at the old files.
 4. **Coverage:** every heading, paragraph, bullet, table and code block of every source has a
    destination. Then run the quality checklist.
-5. **Delete** the moved `CLAUDE.md`, `.claude/CLAUDE.md`, nested `CLAUDE.md` files and
-   `.claude/rules/` with `git rm` — only after the coverage check and the visibility choice, and
-   only when the new files are tracked or the user chose to keep them local. Without git, keep
-   the originals until the user agrees to delete them. Leave the rest of `.claude/` alone. Remove a
-   `CLAUDE.md` symlink to `AGENTS.md` at this step, not earlier; if the user chose the stub, replace
-   the symlink with a real file that holds only `@AGENTS.md`.
+5. **Delete** only after the coverage check and the visibility choice, and only when
+   `git check-ignore` reports nothing for the new files (`AGENTS.md` included) or the user chose
+   to keep them local. Delete exactly the moved sources from the inventory — `CLAUDE.md`,
+   `.claude/CLAUDE.md`, nested `CLAUDE.md` files and the moved files under `.claude/rules/`, not
+   whole folders: tracked ones with `git rm`, an untracked or ignored one the user agreed to
+   delete in step 2 with plain `rm`. Stage the new files with `git add` in the same step, unless
+   they stay local, so the index holds the whole move and not only the deletions. Keep a
+   `CLAUDE.md` that stays as the one-line `@AGENTS.md` stub. Without git, keep the originals
+   until the user agrees to delete them. Leave the rest of `.claude/` alone. Remove a `CLAUDE.md`
+   symlink to `AGENTS.md` at this step, not earlier; if the user chose the stub, replace the
+   symlink with a real file that holds only `@AGENTS.md`.
 6. **Report:** what moved where, what no longer applies (declined imports and links), what you
    flagged, the teammates' reminder, and other instruction files you found (`GEMINI.md`,
    `.cursor/rules/`, `.github/copilot-instructions.md`, an `AGENTS.override.md`, which hides
@@ -243,7 +248,8 @@ and keep it if the user declines.
 - [ ] Rule files: one topic each, under 500 lines, no frontmatter (existing `agy` `trigger:` rules
       excepted; `paths:` stays with the Claude Code symlink option)
 - [ ] No `@` imports; no code style rules
-- [ ] `git check-ignore` reports nothing for the rule files
+- [ ] `git check-ignore` reports nothing for `AGENTS.md` and the rule files, unless the user chose
+      to keep them local
 - [ ] Claude Code visibility check done; blockers settled by the user's choice
 - [ ] What loads: tell the user how to check it — ask a fresh session which instruction files it
       was given, or use `/context` in Claude Code, `grok inspect` in Grok. Don't start another

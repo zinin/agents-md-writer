@@ -121,7 +121,10 @@ class SkillTest(unittest.TestCase):
     def test_migration_gates_deletion(self):
         self.assert_phrases(flat(self.sections["Workflow: migrate from CLAUDE.md"]), [
             "planned `.agents/rules/` paths",
-            "only when the new files are tracked or the user chose to keep them local",
+            "only when `git check-ignore` reports nothing for the new files (`AGENTS.md` included) "
+            "or the user chose to keep them local",
+            "not whole folders", "with plain `rm`",
+            "Stage the new files with `git add` in the same step",
             "treat that as keeping `CLAUDE.md`: do not build the second layout",
             "git ls-files", "`node_modules/`", "submodules", "untracked or ignored",
         ])
