@@ -2,7 +2,7 @@
 
 All notable changes to agents-md-writer will be documented here.
 
-## [Unreleased]
+## [0.18.0] - 2026-11-30
 
 ### Changed
 - **Renamed `claude-md` to `agents-md-writer`**, and its skill `claude-md-writer` to the same
