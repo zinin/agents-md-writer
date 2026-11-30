@@ -137,6 +137,14 @@ class SkillTest(unittest.TestCase):
         self.assertIn("AGENTS.md or CLAUDE.md", front)
         self.assertIn("`trigger: always_on`", flat(self.sections["Golden rules"]))
 
+    def test_a_bare_approval_chooses_nothing(self):
+        self.assert_phrases(flat(self.sections["Claude Code visibility check"]),
+                            ["a bare approval of the plan chooses nothing"])
+        self.assert_phrases(flat(self.sections["Workflow: migrate from CLAUDE.md"]), [
+            "Approval of the plan is not a choice",
+            "a visibility option, an outside import, a `.gitignore` change",
+        ])
+
     def test_leaves_other_files_alone(self):
         self.assert_phrases(self.flat, [
             "Rule files that already have a `trigger:` frontmatter are agy rules: leave them unchanged",

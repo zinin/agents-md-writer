@@ -106,7 +106,7 @@ The user setting `claude-md-and-agents-md` loads both files; with it the file bl
 apply.
 
 With a blocker: explain it, then delete nothing and do not call the work done until the user
-chooses:
+chooses — a bare approval of the plan chooses nothing, even when you recommended an option:
 
 1. Add `@AGENTS.md` as the first line of the project's `CLAUDE.local.md` — only for that blocker;
    no `CLAUDE.md` appears in the repository.
@@ -159,8 +159,10 @@ golden rules and propose edits inside it. Otherwise:
    untracked or ignored source other than `CLAUDE.local.md`, ask here whether it may be deleted
    after the move; if the user
    will not allow it, treat that as keeping `CLAUDE.md`: do not build the second layout. Show the
-   plan and wait for the user's approval before changing anything. If you cannot ask the user,
-   delete nothing: report the plan and the pending choices, and stop.
+   plan and wait for the user's approval before changing anything. Approval of the plan is not a
+   choice: each open question (a visibility option, an outside import, a `.gitignore` change)
+   needs its own answer before anything is deleted; ask again if it is missing. If you cannot ask
+   the user, delete nothing: report the plan and the pending choices, and stop.
 3. **Move:**
    - If `AGENTS.md` is a symlink to `CLAUDE.md`, make it a real file first, before writing
      anything: the content lives in the target. Remove a `CLAUDE.md` symlink to `AGENTS.md`.
