@@ -1,6 +1,25 @@
 # Changelog
 
-All notable changes to claude-md will be documented here.
+All notable changes to agents-md-writer will be documented here.
+
+## [Unreleased]
+
+### Changed
+- **Renamed `claude-md` to `agents-md-writer`**, and its skill `claude-md-writer` to the same
+  name. Claude Code reserves names that start with `claude-`. Reinstall under the new name
+  (README, "Moving from claude-md").
+- **The skill writes `AGENTS.md`**: a short core with a table that points into `.agents/rules/`,
+  instead of `CLAUDE.md` and `.claude/rules/`.
+
+### Added
+- Antigravity (`agy`) manifest.
+- Migration from `CLAUDE.md` with a check that Claude Code will still see the instructions.
+- Per-agent references for Claude Code, Antigravity, Codex and Grok.
+
+### Removed
+- Guidance for writing `CLAUDE.md` itself: the `.claude/rules/` with `paths:` layout (an opt-in
+  note for Claude Code remains), auto memory, `claudeMdExcludes`, glob budgets and `/doctor`.
+- The Codex section about `project_doc_fallback_filenames`: Codex reads `AGENTS.md` natively.
 
 ## [0.17.0] - 2026-09-28
 
