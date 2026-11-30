@@ -37,6 +37,15 @@ class DocsTest(unittest.TestCase):
         ])
         self.assertNotIn("diff against", flat("README.md"))
 
+    def test_readme_moves_grok_only_installs(self):
+        self.assert_phrases("README.md", ["grok plugin uninstall claude-md --confirm"])
+
+    def test_changelog_records_what_was_removed(self):
+        text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        newer = text.split("## [0.17.0]")[0]
+        self.assertIn("### Removed", newer)
+        self.assertIn("claudeMdExcludes", newer)
+
     def test_changelog_records_the_rename(self):
         text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("All notable changes to agents-md", text)

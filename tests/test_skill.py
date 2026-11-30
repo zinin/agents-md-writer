@@ -92,6 +92,51 @@ class SkillTest(unittest.TestCase):
             "does not make the work unfinished",
         ])
 
+    def test_project_claude_md_with_content_is_a_blocker(self):
+        self.assert_phrases(flat(self.sections["Claude Code visibility check"]), [
+            "a `CLAUDE.md` or `.claude/CLAUDE.md` with its own content in the project",
+            "2.1.281", "whichever agent you run in",
+        ])
+
+    def test_other_workflows_redirect_to_migration_but_not_for_the_stub(self):
+        for title in ("Workflow: new project", "Workflow: refactor"):
+            self.assert_phrases(flat(self.sections[title]), [
+                "`CLAUDE.md`, `.claude/CLAUDE.md`, a nested `CLAUDE.md` or `.claude/rules/`",
+                "other than the one-line `@AGENTS.md` stub",
+            ])
+
+    def test_refactor_asks_before_moving_files(self):
+        self.assert_phrases(flat(self.sections["Workflow: refactor"]),
+                            ["Before moving or deleting an existing file", "get approval"])
+
+    def test_migration_gates_deletion(self):
+        self.assert_phrases(flat(self.sections["Workflow: migrate from CLAUDE.md"]), [
+            "planned `.agents/rules/` paths",
+            "only when the new files are tracked or the user chose to keep them local",
+            "treat that as keeping `CLAUDE.md`: do not build the second layout",
+            "git ls-files", "`node_modules/`", "submodules", "untracked or ignored",
+        ])
+
+    def test_migration_protects_private_and_outside_content(self):
+        migration = flat(self.sections["Workflow: migrate from CLAUDE.md"])
+        self.assert_phrases(migration, [
+            "`CLAUDE.local.md` is personal: don't move its content",
+            "update paths in moved text", "what no longer applies",
+            "teammates on Claude Code older than 2.1.277",
+        ])
+        self.assertLess(migration.index("make it a real file first"),
+                        migration.index("→ the `AGENTS.md` core"))
+
+    def test_migration_keeps_existing_protections(self):
+        self.assert_phrases(flat(self.sections["Workflow: migrate from CLAUDE.md"]), [
+            "Leave the rest of `.claude/` alone", "teammates' reminder", "what you will not move",
+        ])
+
+    def test_wording_of_triggers_and_description(self):
+        front = re.match(r"^---\n(.*?)\n---\n", self.text, re.S).group(1)
+        self.assertIn("AGENTS.md or CLAUDE.md", front)
+        self.assertIn("`trigger: always_on`", flat(self.sections["Golden rules"]))
+
     def test_leaves_other_files_alone(self):
         self.assert_phrases(self.flat, [
             "Rule files that already have a `trigger:` frontmatter are agy rules: leave them unchanged",

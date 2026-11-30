@@ -16,6 +16,11 @@ All notable changes to agents-md will be documented here.
 - Migration from `CLAUDE.md` with a check that Claude Code will still see the instructions.
 - Per-agent references for Claude Code, Antigravity, Codex and Grok.
 
+### Removed
+- Guidance for writing `CLAUDE.md` itself: the `.claude/rules/` with `paths:` layout (an opt-in
+  note for Claude Code remains), auto memory, `claudeMdExcludes`, glob budgets and `/doctor`.
+- The Codex section about `project_doc_fallback_filenames`: Codex reads `AGENTS.md` natively.
+
 ## [0.17.0] - 2026-09-28
 
 ### Added

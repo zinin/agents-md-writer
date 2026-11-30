@@ -1,6 +1,6 @@
 ---
 name: agents-md-writer
-description: Use when creating or refactoring AGENTS.md files or moving CLAUDE.md instructions to AGENTS.md - a short core, a rules table into .agents/rules/, size budgets and checks across coding agents
+description: Use when creating or refactoring AGENTS.md or CLAUDE.md files, or moving CLAUDE.md instructions to AGENTS.md - a short core, a rules table into .agents/rules/, size budgets and checks across coding agents
 user_invocable: true
 ---
 
@@ -79,10 +79,10 @@ Plain references, on purpose:
 | Critical rules first | a long file gets half-followed |
 | What every task needs stays in `AGENTS.md`, not behind the table | an agent may not open the rule file |
 | The rules table sits near the top | agents act on it before they touch code |
-| One topic per rule file, under 500 lines, plain Markdown with no frontmatter | a `trigger:` key makes `agy` load the file by itself every session |
+| One topic per rule file, under 500 lines, plain Markdown with no frontmatter | a `trigger:` key makes `agy` load the file on its own (`trigger: always_on`: every session) |
 | Every file in `.agents/rules/` has a row, and every row names a file that exists (`agy` `trigger:` rules excepted) | otherwise a rule is never read, or the agent hits a dead end |
 | Link with a backticked path, never `@` | imports are not portable |
-| `.agents/rules/` must not be ignored: check new files with `git check-ignore` | an ignored folder never reaches teammates; ask before changing `.gitignore` |
+| `.agents/rules/` must not be ignored: check the planned paths with `git check-ignore` before writing | an ignored folder never reaches teammates; ask before changing `.gitignore` |
 | Code style goes into linter and formatter configs | tools enforce it, instructions don't |
 | Pointers over copies | files change, paths stay valid |
 
@@ -91,22 +91,27 @@ Write the instructions in the language the project's existing instructions use.
 ## Claude Code visibility check
 
 Run it in every workflow and in every agent — the project may be opened in Claude Code — before
-deleting anything. Claude Code reads `AGENTS.md` only when nothing hides it. Blockers:
+deleting anything. Read [references/claude-code.md](references/claude-code.md) for it, whichever
+agent you run in. Claude Code reads `AGENTS.md` only when nothing hides it. Blockers:
 
+- a `CLAUDE.md` or `.claude/CLAUDE.md` with its own content in the project (more than the
+  `@AGENTS.md` line);
 - `CLAUDE.local.md` in the project root;
 - `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in a folder above the repository
   (`~/.claude/CLAUDE.md` does not count);
-- Claude Code older than 2.1.277 — check `claude --version` when it is available.
+- Claude Code older than 2.1.277 (2.1.281 on Bedrock or with telemetry off) — check
+  `claude --version` when it is available.
 
-[references/claude-code.md](references/claude-code.md) has later fixes and the user setting that
-loads both files.
+The user setting `claude-md-and-agents-md` loads both files; with it the file blockers don't
+apply.
 
 With a blocker: explain it, then delete nothing and do not call the work done until the user
 chooses:
 
 1. Add `@AGENTS.md` as the first line of the project's `CLAUDE.local.md` — only for that blocker;
    no `CLAUDE.md` appears in the repository.
-2. Keep or create a `CLAUDE.md` that contains only `@AGENTS.md` — fixes any blocker.
+2. Keep or create a `CLAUDE.md` that contains only `@AGENTS.md` — fixes any blocker (move a
+   `CLAUDE.md`'s own content into the layout first).
 3. Continue, knowing that Claude Code will not see the project instructions.
 
 In the report, remind the user that teammates with their own `CLAUDE.local.md` have the same
@@ -114,7 +119,9 @@ blocker; you cannot see their files.
 
 ## Workflow: new project
 
-1. If the project already has a `CLAUDE.md`, use the migration workflow instead.
+1. If the project has Claude Code instructions of its own — `CLAUDE.md`, `.claude/CLAUDE.md`, a
+   nested `CLAUDE.md` or `.claude/rules/`, other than the one-line `@AGENTS.md` stub — use the
+   migration workflow instead.
 2. Read the code: how to build, test and run it, the main directories, the constraints that are
    easy to break. Write nothing an agent can read off the code itself.
 3. Write `AGENTS.md` from the skeleton: critical constraints and commands in the core.
@@ -123,14 +130,18 @@ blocker; you cannot see their files.
 
 ## Workflow: refactor
 
-1. If the project has a `CLAUDE.md`, use the migration workflow instead.
+1. If the project has Claude Code instructions of its own — `CLAUDE.md`, `.claude/CLAUDE.md`, a
+   nested `CLAUDE.md` or `.claude/rules/`, other than the one-line `@AGENTS.md` stub — use the
+   migration workflow instead.
 2. Count the lines and bytes of `AGENTS.md`.
-3. Move area and task content (SQL, deployment, one component's conventions) into
+3. Before moving or deleting an existing file (a nested `AGENTS.md`, a rule file), show the plan
+   and get approval; delete it only as in the migration's step 5.
+4. Move area and task content (SQL, deployment, one component's conventions) into
    `.agents/rules/<topic>.md` with a row; keep in `AGENTS.md` only what every task needs. Check
    that every removed paragraph landed somewhere.
-4. Rule files that already have a `trigger:` frontmatter are agy rules: leave them unchanged,
+5. Rule files that already have a `trigger:` frontmatter are agy rules: leave them unchanged,
    and add them to the table only if the user agrees.
-5. Run the visibility check, then the quality checklist.
+6. Run the visibility check, then the quality checklist.
 
 ## Workflow: migrate from CLAUDE.md
 
@@ -139,12 +150,22 @@ golden rules and propose edits inside it. Otherwise:
 
 1. **Inventory:** `CLAUDE.md`, `.claude/CLAUDE.md`, nested `CLAUDE.md` files,
    `.claude/rules/**/*.md` (with and without `paths:`), `CLAUDE.local.md`, existing `AGENTS.md`
-   and `.agents/rules/`, every `@` import, and symlinks with their targets.
-2. **Plan:** a table "from → to", name collisions, visibility blockers with their options, and
-   what you will not move. Show the plan and wait for the user's approval before changing
-   anything. If you cannot ask the user, delete nothing: report the plan and the pending
-   choices, and stop.
+   and `.agents/rules/`, every `@` import, and symlinks with their targets. Take the list from
+   `git ls-files`, plus untracked or ignored files you find, marked as such; skip vendored
+   folders (`node_modules/`, `vendor/`) and submodules. Run `git check-ignore` on the planned
+   `.agents/rules/` paths — it works before the files exist.
+2. **Plan:** a table "from → to", name collisions, visibility blockers with their options, any
+   `.gitignore` change the rules need, and what you will not move. Without git, or for an
+   untracked or ignored source other than `CLAUDE.local.md`, ask here whether it may be deleted
+   after the move; if the user
+   will not allow it, treat that as keeping `CLAUDE.md`: do not build the second layout. Show the
+   plan and wait for the user's approval before changing anything. If you cannot ask the user,
+   delete nothing: report the plan and the pending choices, and stop.
 3. **Move:**
+   - If `AGENTS.md` is a symlink to `CLAUDE.md`, make it a real file first, before writing
+     anything: the content lives in the target. Remove a `CLAUDE.md` symlink to `AGENTS.md`.
+     Don't copy through links that leave the repository without consent.
+   - `CLAUDE.local.md` is personal: don't move its content; only the visibility fix touches it.
    - what every task needs → the `AGENTS.md` core;
    - `.claude/rules/x.md` with `paths:` → `.agents/rules/x.md` without the frontmatter, plus a
      row with the same globs; keep subfolders;
@@ -157,21 +178,21 @@ golden rules and propose edits inside it. Otherwise:
      report it, and copy its content only if the user agrees;
    - an `AGENTS.md` that only says "read CLAUDE.md" is replaced; one with real content is merged
      — drop duplicates, tell the user about contradictions;
-   - instructions that only make sense in Claude Code: keep them and flag them.
-   - If `AGENTS.md` is a symlink to `CLAUDE.md`, make it a real file first: the content lives in
-     the target. Remove a `CLAUDE.md` symlink to `AGENTS.md`. Don't copy through links that
-     leave the repository without consent.
+   - instructions that only make sense in Claude Code: keep them and flag them;
+   - update paths in moved text (`.claude/rules/…`, "see CLAUDE.md"), and name other documents
+     that still point at the old files.
 4. **Coverage:** every heading and bullet of every source has a destination.
 5. **Delete** the moved `CLAUDE.md`, `.claude/CLAUDE.md`, nested `CLAUDE.md` files and
-   `.claude/rules/` with `git rm` — only after the coverage check and the visibility choice.
-   Without git, keep the originals until the user agrees to delete them. Leave the rest of
-   `.claude/` alone.
-6. **Report:** what moved where, what you flagged, the teammates' reminder, and other
-   instruction files you found (`GEMINI.md`, `.cursor/rules/`,
-   `.github/copilot-instructions.md`) — report them, don't change them.
+   `.claude/rules/` with `git rm` — only after the coverage check and the visibility choice, and
+   only when the new files are tracked or the user chose to keep them local. Without git, keep
+   the originals until the user agrees to delete them. Leave the rest of `.claude/` alone.
+6. **Report:** what moved where, what no longer applies (declined imports and links), what you
+   flagged, the teammates' reminder, and other instruction files you found (`GEMINI.md`,
+   `.cursor/rules/`, `.github/copilot-instructions.md`) — report them, don't change them.
 
-A `CLAUDE.md` that contains only `@AGENTS.md`, with no blocker, is redundant: propose removing it
-in the plan, and keep it if the user declines.
+A `CLAUDE.md` that contains only `@AGENTS.md`, with no blocker, is redundant here: propose
+removing it in the plan, saying that teammates on Claude Code older than 2.1.277 still need it,
+and keep it if the user declines.
 
 ## Common mistakes
 
@@ -181,7 +202,7 @@ in the plan, and keep it if the user declines.
 | A rule file with no row in the table | add a row, or merge it into the core |
 | `trigger:` frontmatter in a new rule file | remove it; only rules the user wrote for `agy` have it |
 | `@docs/file.md` in `AGENTS.md` | write the path in backticks with a condition |
-| Area rules only in a nested `AGENTS.md` | move them to `.agents/rules/` with a row |
+| Area rules only in a nested `AGENTS.md` | move them to `.agents/rules/` with a row, after the user approves |
 | `CLAUDE.md` with its own content beside `AGENTS.md` | migrate it, or Claude Code skips `AGENTS.md` |
 | "Run prettier" rules | tool config files |
 | Full API docs or SQL inline | a rule file, or a link to the document |

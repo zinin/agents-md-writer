@@ -4,8 +4,10 @@
 
 In each folder from the repository root to the working directory, every one of `Agents.md`,
 `Claude.md`, `CLAUDE.md`, `CLAUDE.local.md`, `AGENT.md` and `AGENTS.md` that exists, plus the rules
-in `.grok/rules/`, `.claude/rules/` and `.cursor/rules/`. Instruction files in subfolders are
-picked up when Grok reads there. `.agents/rules/` is not loaded.
+in `.grok/rules/`, `.claude/rules/` and `.cursor/rules/`. With Claude compatibility (on by
+default) it also checks `.claude/CLAUDE.md` and `.claude/CLAUDE.local.md` at each level. Files
+ignored by `.gitignore` are skipped. Instruction files in subfolders are picked up when Grok
+reads there. `.agents/rules/` is not loaded.
 
 Project instructions load only in a trusted folder: grant trust at the interactive prompt or pass
 `--trust` (checked on 1.0.88).

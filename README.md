@@ -36,6 +36,8 @@ The plugin was renamed: Claude Code reserves names that start with `claude-`.
 
 - **Claude Code** (Grok follows): `claude plugin marketplace update zinin`,
   `claude plugin install agents-md@zinin`, `claude plugin uninstall claude-md@zinin`.
+- **Grok without Claude Code:** `grok plugin marketplace update`,
+  `grok plugin install agents-md --trust`, `grok plugin uninstall claude-md --confirm`.
 - **Codex:** `codex plugin marketplace upgrade zinin`, `codex plugin add agents-md@zinin`,
   `codex plugin remove claude-md@zinin`.
 - **Your projects:** ask the skill to move their `CLAUDE.md` to `AGENTS.md`. After that,

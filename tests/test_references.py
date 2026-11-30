@@ -13,7 +13,8 @@ FACTS = {
                     "~/.gemini/config/AGENTS.md", "/agents-md:agents-md-writer"],
     "codex": ["AGENTS.override.md", "32 KiB", "project_doc_max_bytes",
               "project_doc_fallback_filenames", "~/.codex/AGENTS.md", "$agents-md:agents-md-writer"],
-    "grok": ["--trust", "grok inspect", "CLAUDE.md", "@AGENTS.md", ".claude/rules/", "~/.grok/rules/"],
+    "grok": ["--trust", "grok inspect", "CLAUDE.md", "@AGENTS.md", ".claude/rules/", "~/.grok/rules/",
+             "also checks `.claude/CLAUDE.md`", "`.gitignore` are skipped"],
 }
 
 
