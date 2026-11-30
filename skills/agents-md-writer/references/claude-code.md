@@ -40,8 +40,14 @@ Aim for under 200 lines per instruction file; long files lose adherence.
 - `CLAUDE.local.md` hides `AGENTS.md`; the line `@AGENTS.md` at its top brings it back (checked
   on 2.1.332).
 - A root `CLAUDE.md` that contains only `@AGENTS.md` brings it back past any blocker of the
-  visibility check. Without one of these two fixes Claude Code does not see the project
-  instructions; the user chooses (the visibility check in `SKILL.md`).
+  visibility check. Without one of these two fixes, or turning a disabled loader back on, Claude
+  Code does not see the project instructions; the user chooses (the visibility check in
+  `SKILL.md`).
+- The loader is the built-in plugin `cc-plugin-agents-md` (`claude plugin list` shows it). With it
+  turned off — `claude plugin disable cc-plugin-agents-md@builtin`, or
+  `"cc-plugin-agents-md@builtin": false` under `enabledPlugins` in user, project or local settings
+  — Claude Code does not read `AGENTS.md` at all; a `CLAUDE.md` or `CLAUDE.local.md` that imports
+  it still works (checked on 2.1.332).
 - Mechanical loading by path, only when the user asks for it: make `.claude/rules` a symlink to
   `../.agents/rules` and give the rule files `paths:` frontmatter. Claude Code then loads a rule
   when it reads a matching file (checked; extra `trigger` or `globs` keys are harmless). Costs: a

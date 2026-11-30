@@ -86,10 +86,10 @@ Plain references, on purpose:
 | Code style goes into linter and formatter configs | tools enforce it, instructions don't |
 | Pointers over copies | files change, paths stay valid |
 
-If the user asked for the Claude Code symlink option (see
-[references/claude-code.md](references/claude-code.md)), the `.claude/rules` symlink to
-`../.agents/rules` and the `paths:` frontmatter of the rule files are part of the layout: don't
-migrate, strip or delete them.
+If the project uses the Claude Code symlink option — `.claude/rules` is a symlink to
+`../.agents/rules` (see [references/claude-code.md](references/claude-code.md)) — that symlink and
+the `paths:` frontmatter of the rule files are part of the layout: don't migrate, strip or delete
+them.
 
 Write the instructions in the language the project's existing instructions use.
 
@@ -110,7 +110,11 @@ agent you run in. Claude Code reads `AGENTS.md` only when nothing hides it. Bloc
 - Claude Code older than 2.1.277 (2.1.281 on Bedrock or with telemetry off) — check
   `claude --version` when it is available;
 - the user setting `claude-md`: Claude Code then reads only `CLAUDE.md` files (the reference says
-  where the setting lives).
+  where the setting lives);
+- the built-in AGENTS.md loader turned off: `claude plugin list` shows
+  `cc-plugin-agents-md@builtin` as disabled, or a settings file has
+  `"cc-plugin-agents-md@builtin": false` under `enabledPlugins` — in the project's
+  `.claude/settings.json` it applies to everyone who works with the project.
 
 The user setting `claude-md-and-agents-md` loads both files; with it the blockers in
 `CLAUDE.local.md` and in folders above the repository don't apply, since they are this user's
@@ -128,12 +132,14 @@ chooses — a bare approval of the plan chooses nothing, even when you recommend
    say so: the line would go into the link's target, for every project that uses it.
 2. Keep or create a `CLAUDE.md` that contains only `@AGENTS.md` — fixes any blocker (move a
    `CLAUDE.md`'s own content into the layout first).
-3. Continue, knowing that Claude Code will not see the project instructions.
+3. Turn the loader back on — only for that blocker: remove the `false` entry from the settings
+   file that has it (in user settings, `claude plugin enable cc-plugin-agents-md@builtin` does it).
+4. Continue, knowing that Claude Code will not see the project instructions.
 
 In the report, unless the root `CLAUDE.md` stub stays, remind the user that teammates have the
 same blockers when they keep their own `CLAUDE.local.md`, instruction files in a folder above
-their clone or the `claude-md` setting, or run Claude Code older than 2.1.277 (2.1.281 on Bedrock
-or with telemetry off); you cannot see their machines.
+their clone, the `claude-md` setting or the loader turned off, or run Claude Code older than
+2.1.277 (2.1.281 on Bedrock or with telemetry off); you cannot see their machines.
 
 ## Workflow: new project
 

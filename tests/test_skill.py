@@ -92,6 +92,23 @@ class SkillTest(unittest.TestCase):
             "does not make the work unfinished",
         ])
 
+    def test_a_disabled_claude_loader_is_a_blocker(self):
+        self.assert_phrases(flat(self.sections["Claude Code visibility check"]), [
+            "the built-in AGENTS.md loader turned off",
+            "`claude plugin list` shows `cc-plugin-agents-md@builtin` as disabled",
+            "`\"cc-plugin-agents-md@builtin\": false` under `enabledPlugins`",
+            "applies to everyone who works with the project",
+            "Turn the loader back on — only for that blocker",
+            "or the loader turned off",
+        ])
+
+    def test_symlink_option_is_recognised_from_the_project(self):
+        self.assert_phrases(flat(self.sections["Golden rules"]), [
+            "If the project uses the Claude Code symlink option — `.claude/rules` is a symlink to "
+            "`../.agents/rules`",
+        ])
+        self.assertNotIn("If the user asked for the Claude Code symlink option", self.flat)
+
     def test_checklist_spares_agy_rules(self):
         self.assertIn("existing `agy` `trigger:` rules excepted",
                       flat(self.sections["Quality checklist"]))
