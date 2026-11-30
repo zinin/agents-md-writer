@@ -177,12 +177,15 @@ and propose edits inside it. Otherwise:
 2. **Plan:** a table "from → to", name collisions, visibility blockers with their options, any
    `.gitignore` change the rules need, and what you will not move. Without git, or for an
    untracked or ignored source other than `CLAUDE.local.md`, ask here whether it may be deleted
-   after the move; if the user will not allow it, treat that as keeping `CLAUDE.md`: do not
-   build the second layout. Show the plan and wait for the user's approval before changing
-   anything. Approval of the plan is not a choice: each open question (a visibility option, an
-   outside import, a `.gitignore` change) needs its own answer before you change anything; ask
-   again if it is missing. If you cannot ask the user, delete nothing: report the plan and the
-   pending choices, and stop.
+   after the move, and for an ignored one also whether its content may go into tracked files:
+   ignored files are often personal. If the user refuses either for a `CLAUDE.md` or
+   `.claude/CLAUDE.md` with its own content, treat that as keeping `CLAUDE.md`: do not build the
+   second layout; any other source the user does not release stays as it is, unmoved, and goes into
+   the report. Show the plan and wait for the user's approval before changing anything. Approval of
+   the plan is not a choice: each open question (a visibility option, an outside import, a
+   `.gitignore` change, an ignored source going into tracked files) needs its own answer before you
+   change anything; ask again if it is missing. If you cannot ask the user, delete nothing: report
+   the plan and the pending choices, and stop.
 3. **Move:**
    - If `AGENTS.md` is a symlink to `CLAUDE.md`, make it a real file first, before writing
      anything: the content lives in the target. Don't copy or write through links that leave

@@ -126,6 +126,8 @@ class SkillTest(unittest.TestCase):
             "not whole folders", "with plain `rm`",
             "Stage the new files with `git add` in the same step",
             "treat that as keeping `CLAUDE.md`: do not build the second layout",
+            "whether its content may go into tracked files",
+            "any other source the user does not release stays as it is, unmoved",
             "git ls-files", "`node_modules/`", "submodules", "untracked or ignored",
         ])
 
