@@ -7,12 +7,12 @@ HEADINGS = ("What loads at start", "User level", "Limits", "Check what loaded",
             "Invoke this skill", "Notes")
 FACTS = {
     "claude-code": ["2.1.277", "2.1.281", "CLAUDE.local.md", "claude-md-and-agents-md",
-                    "~/.claude/CLAUDE.md", "/context", "/agents-md:agents-md-writer",
+                    "~/.claude/CLAUDE.md", "/context", "/agents-md-writer:agents-md-writer",
                     "only when the user asks", "symlink", "`claude-md` (only `CLAUDE.md` files"],
     "antigravity": ["`trigger:`", "24,000 bytes", "20,000", "`trigger: glob`",
-                    "~/.gemini/config/AGENTS.md", "/agents-md:agents-md-writer"],
+                    "~/.gemini/config/AGENTS.md", "/agents-md-writer:agents-md-writer"],
     "codex": ["AGENTS.override.md", "32 KiB", "project_doc_max_bytes",
-              "project_doc_fallback_filenames", "~/.codex/AGENTS.md", "$agents-md:agents-md-writer"],
+              "project_doc_fallback_filenames", "~/.codex/AGENTS.md", "$agents-md-writer:agents-md-writer"],
     "grok": ["--trust", "grok inspect", "CLAUDE.md", "@AGENTS.md", ".claude/rules/", "~/.grok/rules/",
              "also checks `.claude/CLAUDE.md`", "`.gitignore` are skipped"],
 }

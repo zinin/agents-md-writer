@@ -18,9 +18,9 @@ def load(path):
 class ManifestTest(unittest.TestCase):
     def test_claude_manifest_names_the_renamed_plugin(self):
         manifest = load(CLAUDE)
-        self.assertEqual(manifest["name"], "agents-md")
+        self.assertEqual(manifest["name"], "agents-md-writer")
         self.assertEqual(manifest["displayName"], "AGENTS.md Writer")
-        self.assertEqual(manifest["repository"], "https://github.com/zinin/agents-md")
+        self.assertEqual(manifest["repository"], "https://github.com/zinin/agents-md-writer")
         self.assertEqual(manifest["keywords"],
                          ["agent-skills", "agents-md", "documentation", "rules", "memory"])
 

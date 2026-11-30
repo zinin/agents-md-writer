@@ -1,5 +1,5 @@
 {
-  "name": "agents-md",
+  "name": "agents-md-writer",
   "version": "0.17.0",
   "displayName": "AGENTS.md Writer",
   "description": "Write and refactor AGENTS.md instructions that work across coding agents: a short core, a rules table into .agents/rules/, size budgets, migration from CLAUDE.md",
@@ -8,7 +8,7 @@
     "email": "azinin@gmail.com",
     "url": "https://github.com/zinin"
   },
-  "repository": "https://github.com/zinin/agents-md",
+  "repository": "https://github.com/zinin/agents-md-writer",
   "license": "MIT",
   "keywords": ["agent-skills", "agents-md", "documentation", "rules", "memory"]
 }

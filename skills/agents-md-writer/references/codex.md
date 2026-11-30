@@ -21,7 +21,7 @@ Ask a fresh session which instruction files it was given.
 
 ## Invoke this skill
 
-`$agents-md:agents-md-writer`
+`$agents-md-writer:agents-md-writer`
 
 ## Notes
 

@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to agents-md will be documented here.
+All notable changes to agents-md-writer will be documented here.
 
 ## [Unreleased]
 
 ### Changed
-- **Renamed `claude-md` to `agents-md`; the skill is now `agents-md-writer`.** Claude Code
-  reserves names that start with `claude-`. Reinstall under the new name (README, "Moving from
-  claude-md").
+- **Renamed `claude-md` to `agents-md-writer`**, and its skill `claude-md-writer` to the same
+  name. Claude Code reserves names that start with `claude-`. Reinstall under the new name
+  (README, "Moving from claude-md").
 - **The skill writes `AGENTS.md`**: a short core with a table that points into `.agents/rules/`,
   instead of `CLAUDE.md` and `.claude/rules/`.
 

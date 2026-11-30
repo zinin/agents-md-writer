@@ -33,7 +33,7 @@ Aim for under 200 lines per instruction file; long files lose adherence.
 
 ## Invoke this skill
 
-`/agents-md:agents-md-writer`
+`/agents-md-writer:agents-md-writer`
 
 ## Notes
 

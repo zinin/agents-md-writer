@@ -29,7 +29,7 @@ Ask a fresh session which instruction files it was given.
 
 ## Invoke this skill
 
-`/agents-md:agents-md-writer`. Without the plugin prefix the command is not found (checked on
+`/agents-md-writer:agents-md-writer`. Without the plugin prefix the command is not found (checked on
 1.5.20).
 
 ## Notes

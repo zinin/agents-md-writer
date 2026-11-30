@@ -27,7 +27,7 @@ No size cap: each file loads in full, so the budgets in `SKILL.md` are the limit
 
 ## Invoke this skill
 
-From the slash menu; `/agents-md:agents-md-writer` when the name is ambiguous.
+From the slash menu; `/agents-md-writer:agents-md-writer` when the name is ambiguous.
 
 ## Notes
 
