@@ -1,14 +1,14 @@
 {
-  "name": "claude-md",
+  "name": "agents-md",
   "version": "0.17.0",
-  "displayName": "CLAUDE.md Writer",
-  "description": "Write and refactor CLAUDE.md files: size budgets, the CLAUDE.md → .claude/rules/ → co-located layout, paths: frontmatter for conditional loading, a quality checklist",
+  "displayName": "AGENTS.md Writer",
+  "description": "Write and refactor AGENTS.md instructions that work across coding agents: a short core, a rules table into .agents/rules/, size budgets, migration from CLAUDE.md",
   "author": {
     "name": "Alexander V. Zinin",
     "email": "azinin@gmail.com",
     "url": "https://github.com/zinin"
   },
-  "repository": "https://github.com/zinin/claude-md",
+  "repository": "https://github.com/zinin/agents-md",
   "license": "MIT",
-  "keywords": ["agent-skills", "claude-md", "documentation", "rules", "memory"]
+  "keywords": ["agent-skills", "agents-md", "documentation", "rules", "memory"]
 }
