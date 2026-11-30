@@ -196,8 +196,10 @@ in the plan, and keep it if the user declines.
 - [ ] No `@` imports; no code style rules
 - [ ] `git check-ignore` reports nothing for the rule files
 - [ ] Claude Code visibility check done; blockers settled by the user's choice
-- [ ] Verified: ask a fresh session which instruction files it was given (or use `/context` in
-      Claude Code, `grok inspect` in Grok)
+- [ ] What loads: tell the user how to check it — ask a fresh session which instruction files it
+      was given, or use `/context` in Claude Code, `grok inspect` in Grok. Don't start another
+      agent session yourself without their consent; an unchecked load goes into the report and
+      does not make the work unfinished.
 
 ## Agent references
 

@@ -85,6 +85,13 @@ class SkillTest(unittest.TestCase):
             "git rm",
         ])
 
+    def test_verification_does_not_start_agents_unasked(self):
+        self.assert_phrases(flat(self.sections["Quality checklist"]), [
+            "ask a fresh session which instruction files it was given",
+            "Don't start another agent session yourself without their consent",
+            "does not make the work unfinished",
+        ])
+
     def test_leaves_other_files_alone(self):
         self.assert_phrases(self.flat, [
             "Rule files that already have a `trigger:` frontmatter are agy rules: leave them unchanged",
